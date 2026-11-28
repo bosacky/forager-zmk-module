@@ -8,6 +8,15 @@ Use `main` for XIAO-compatible controllers with S140 7.3.0. For a NoLogo Super n
 
 Featuring the awesome [zmk-rgbled-widget by caksoylar](https://github.com/caksoylar/zmk-rgbled-widget).
 
+## Default keymap
+
+The stock keymap (`boards/shields/forager/forager.keymap`) is a Miryoku-style Colemak-DH layout:
+
+- Mirrored home-row mods with urob's "timeless" configuration (`balanced`, 280 ms tapping term, 150 ms prior-idle, positional hold-taps with `hold-trigger-on-release`).
+- Thumbs: Space/Nav, Tab/Mouse, Ret/Sym, Bspc/Num. Chording the two thumbs on a half adds Media/Esc, Fun/Del, and the tertiary number/symbol/mouse keys.
+- Layers: Base, Nav, Mouse, Media, Num, Sym, Fun. Num has digits on a numpad; Sym has the shifted symbols in the same positions.
+- Mouse emulation is enabled in the left and right `.conf` files; its HID descriptor needs a one-time refresh after flashing.
+
 # Usage
 
 Add these lines to `config/west.yml` in your `zmk-config` repository:
