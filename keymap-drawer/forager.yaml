@@ -1,0 +1,92 @@
+layout: {zmk_keyboard: forager}
+layers:
+  Base (Colemak-DH):
+  - [Q, W, F, P, B, J, L, U, Y, '''']
+  - - {t: A, h: LGUI}
+    - {t: R, h: LALT}
+    - {t: S, h: LCTRL}
+    - {t: T, h: LSHFT}
+    - G
+    - M
+    - {t: N, h: LSHFT}
+    - {t: E, h: LCTRL}
+    - {t: I, h: LALT}
+    - {t: O, h: LGUI}
+  - [Z, X, C, D, V, K, H, ',', ., /]
+  - - {t: SPACE, h: Nav}
+    - {t: TAB, h: Mouse}
+    - {t: RET, h: Sym}
+    - {t: BSPC, h: Num}
+  Nav:
+  - [BOOT, '', '', '', '', AGAIN, Sft+INS, Ctl+INS, Sft+DEL, UNDO]
+  - [LGUI, LALT, LCTRL, LSHFT, '', CAPS, LEFT, DOWN, UP, RIGHT]
+  - ['', RALT, '', '', '', INS, HOME, PG DN, PG UP, END]
+  - - {type: held}
+    - ''
+    - RET
+    - BSPC
+  Mouse:
+  - [BOOT, '', '', '', '', AGAIN, Sft+INS, Ctl+INS, Sft+DEL, UNDO]
+  - [LGUI, LALT, LCTRL, LSHFT, '', '', MOUSE ←, MOUSE ↓, MOUSE ↑, MOUSE →]
+  - ['', RALT, '', '', '', '', SCRL ←, SCRL ↓, SCRL ↑, SCRL →]
+  - - ''
+    - {type: held}
+    - MCLICK
+    - LCLICK
+  Media:
+  - [BOOT, '', '', '', '', RGB TOG, RGB EFF, RGB HUI, RGB SAI, RGB BRI]
+  - [LGUI, LALT, LCTRL, LSHFT, BT CLR, BT CLR ALL, PREV, VOL DN, VOL UP, NEXT]
+  - ['', RALT, '', '', '', OUT, BT 0, BT 1, BT 2, BT 3]
+  - - {type: held}
+    - {type: held}
+    - STOP
+    - PP
+  Num:
+  - ['[', '7', '8', '9', ']', '', '', '', '', BOOT]
+  - [;, '4', '5', '6', '=', '', LSHFT, LCTRL, LALT, LGUI]
+  - ['`', '1', '2', '3', \, '', '', '', RALT, '']
+  - - '0'
+    - '-'
+    - ''
+    - {type: held}
+  Sym:
+  - ['{', '&', '*', (, '}', '', '', '', '', BOOT]
+  - [':', $, '%', ^, +, '', LSHFT, LCTRL, LALT, LGUI]
+  - ['~', '!', '@', '#', '|', '', '', '', RALT, '']
+  - - )
+    - _
+    - {type: held}
+    - ''
+  Fun:
+  - [F12, F7, F8, F9, PSCRN, '', '', '', '', BOOT]
+  - [F11, F4, F5, F6, SLCK, '', LSHFT, LCTRL, LALT, LGUI]
+  - [F10, F1, F2, F3, PAUSE BREAK, '', '', '', RALT, '']
+  - - SPACE
+    - TAB
+    - {type: held}
+    - {type: held}
+combos:
+- p: [30, 31]
+  k: {t: ESC, h: Media}
+  l: [Base (Colemak-DH)]
+- p: [32, 33]
+  k: {t: DEL, h: Fun}
+  l: [Base (Colemak-DH)]
+- p: [32, 33]
+  k: DEL
+  l: [Nav]
+- p: [32, 33]
+  k: RCLICK
+  l: [Mouse]
+- p: [32, 33]
+  k: MUTE
+  l: [Media]
+- p: [30, 31]
+  k: .
+  l: [Num]
+- p: [30, 31]
+  k: (
+  l: [Sym]
+- p: [30, 31]
+  k: APP
+  l: [Fun]

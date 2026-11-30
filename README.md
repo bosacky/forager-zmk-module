@@ -17,6 +17,19 @@ The stock keymap (`boards/shields/forager/forager.keymap`) is a Miryoku-style Co
 - Layers: Base, Nav, Mouse, Media, Num, Sym, Fun. Num has digits on a numpad; Sym has the shifted symbols in the same positions.
 - Mouse emulation is enabled in the left and right `.conf` files; its HID descriptor needs a one-time refresh after flashing.
 
+## Keymap images
+
+[PNG](keymap-drawer/forager.png) · [SVG](keymap-drawer/forager.svg)
+
+Images are generated from the stock keymap with [keymap-drawer](https://github.com/caksoylar/keymap-drawer) and refreshed automatically by the [draw workflow](.github/workflows/draw-keymaps.yml) whenever the keymap, physical layout or drawing config changes. To regenerate locally:
+
+```sh
+pip install keymap-drawer resvg-py
+keymap -c keymap_drawer.config.yaml parse -c 10 -z boards/shields/forager/forager.keymap -o keymap-drawer/forager.yaml
+keymap -c keymap_drawer.config.yaml draw -d boards/shields/forager/forager.dtsi -o keymap-drawer/forager.svg keymap-drawer/forager.yaml
+python3 -c "import resvg_py; open('keymap-drawer/forager.png','wb').write(resvg_py.svg_to_bytes(svg_path='keymap-drawer/forager.svg', background='#ffffff', zoom=2))"
+```
+
 # Usage
 
 Add these lines to `config/west.yml` in your `zmk-config` repository:

@@ -1,0 +1,25 @@
+parse_config:
+  raw_binding_map:
+    '&bootloader': BOOT
+    '&caps_word': CAPS
+    '&mkp MB1': LCLICK
+    '&mkp MB2': MCLICK
+    '&mkp MB3': RCLICK
+    '&mmv MOVE_LEFT': MOUSE ←
+    '&mmv MOVE_DOWN': MOUSE ↓
+    '&mmv MOVE_UP': MOUSE ↑
+    '&mmv MOVE_RIGHT': MOUSE →
+    '&msc SCRL_LEFT': SCRL ←
+    '&msc SCRL_DOWN': SCRL ↓
+    '&msc SCRL_UP': SCRL ↑
+    '&msc SCRL_RIGHT': SCRL →
+    '&bt BT_CLR': BT CLR
+    '&bt BT_CLR_ALL': BT CLR ALL
+    '&bt BT_SEL 0': BT 0
+    '&bt BT_SEL 1': BT 1
+    '&bt BT_SEL 2': BT 2
+    '&bt BT_SEL 3': BT 3
+    '&out OUT_TOG': OUT
+
+draw_config:
+  n_columns: 2
