@@ -5,6 +5,32 @@
 #include <dt-bindings/zmk/rgb.h>
 #include <dt-bindings/zmk/pointing.h>
 
+// ZMK can only clear the active profile, so Shift runs select-then-clear.
+#define BT_PROFILE(NAME, PROFILE) \
+/ { \
+    macros { \
+        NAME##_clear: NAME##_clear { \
+            compatible = "zmk,behavior-macro"; \
+            #binding-cells = <0>; \
+            wait-ms = <0>; \
+            bindings = <&bt BT_SEL PROFILE>, <&bt BT_CLR>; \
+        }; \
+    }; \
+    behaviors { \
+        NAME: NAME { \
+            compatible = "zmk,behavior-mod-morph"; \
+            #binding-cells = <0>; \
+            bindings = <&bt BT_SEL PROFILE>, <&NAME##_clear>; \
+            mods = <(MOD_LSFT|MOD_RSFT)>; \
+        }; \
+    }; \
+};
+
+BT_PROFILE(bt0, 0)
+BT_PROFILE(bt1, 1)
+BT_PROFILE(bt2, 2)
+BT_PROFILE(bt3, 3)
+
 #define BASE  0
 #define NAV   1
 #define MOUSE 2
@@ -130,7 +156,7 @@
             bindings = <
             &bootloader     &none           &none           &none           &none                                           &rgb_ug RGB_TOG &rgb_ug RGB_EFF &rgb_ug RGB_HUI &rgb_ug RGB_SAI &rgb_ug RGB_BRI
             &kp LGUI        &kp LALT        &kp LCTRL       &kp LSHFT       &none                                           &bt BT_CLR_ALL  &kp C_PREV      &kp C_VOL_DN    &kp C_VOL_UP    &kp C_NEXT
-            &none           &kp RALT        &none           &none           &none                                           &out OUT_TOG    &bt BT_SEL 0    &bt BT_SEL 1    &bt BT_SEL 2    &bt BT_SEL 3
+            &none           &kp RALT        &none           &none           &none                                           &out OUT_TOG    &bt0            &bt1            &bt2            &bt3
                                                                             &none           &none           &kp C_STOP      &kp C_PP
             >;
         };
