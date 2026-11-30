@@ -35,7 +35,7 @@ layers:
     - LCLICK
   Media:
   - [BOOT, '', '', '', '', RGB TOG, RGB EFF, RGB HUI, RGB SAI, RGB BRI]
-  - [LGUI, LALT, LCTRL, LSHFT, BT CLR, BT CLR ALL, PREV, VOL DN, VOL UP, NEXT]
+  - [LGUI, LALT, LCTRL, LSHFT, '', BT CLR ALL, PREV, VOL DN, VOL UP, NEXT]
   - ['', RALT, '', '', '', OUT, BT 0, BT 1, BT 2, BT 3]
   - - {type: held}
     - {type: held}
