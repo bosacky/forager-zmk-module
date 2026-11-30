@@ -36,7 +36,16 @@ layers:
   Media:
   - [BOOT, '', '', '', '', RGB TOG, RGB EFF, RGB HUI, RGB SAI, RGB BRI]
   - [LGUI, LALT, LCTRL, LSHFT, '', BT CLR ALL, PREV, VOL DN, VOL UP, NEXT]
-  - ['', RALT, '', '', '', OUT, BT 0, BT 1, BT 2, BT 3]
+  - - ''
+    - RALT
+    - ''
+    - ''
+    - ''
+    - OUT
+    - {t: BT 0, s: '&bt0_clear'}
+    - {t: BT 1, s: '&bt1_clear'}
+    - {t: BT 2, s: '&bt2_clear'}
+    - {t: BT 3, s: '&bt3_clear'}
   - - {type: held}
     - {type: held}
     - STOP
